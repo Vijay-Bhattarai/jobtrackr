@@ -1,20 +1,267 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | JobTrackr</title>
-</head>
-<body>
-    <h1>Welcome to JobTrackr!</h1>
 
-    <p>You are successfully logged in.</p>
+{% extends "base.html" %}
 
-    <p>Welcome, {{ request.user.first_name }}!</p>
+{% block title %}Dashboard | JobTrackr{% endblock %}
 
-    <form method="POST" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Logout</button>
-    </form>
-</body>
-</html>
+{% block content %}
+
+<div class="app-layout">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="main-content">
+
+        {% include "includes/navbar.html" with page_heading="Dashboard" %}
+
+        <section class="dashboard-content">
+
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2>
+                    Welcome back, {{ request.user.first_name|default:request.user.username }}!
+                </h2>
+                <p>Here's an overview of your job search activity.</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Applications</p>
+                    <h3>{{ total_applications }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Saved</p>
+                    <h3>{{ saved_count }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Applied</p>
+                    <h3>{{ applied_count }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Interviews</p>
+                    <h3>{{ interview_count }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Offers</p>
+                    <h3>{{ offer_count }}</h3>
+                </div>
+
+                <div class="stat-card">
+                    <p>Rejected</p>
+                    <h3>{{ rejected_count }}</h3>
+                </div>
+
+            </div>
+
+            <!-- Recent Applications -->
+            <div class="recent-applications">
+
+                <div class="section-header">
+                    <h4>Recent Applications</h4>
+                    <a href="#">View All</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="applications-table">
+
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Job Title</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Applied Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for application in recent_applications %}
+                                <tr>
+                                    <td>{{ application.company }}</td>
+                                    <td>{{ application.title }}</td>
+                                    <td>{{ application.location|default:"—" }}</td>
+                                    <td>
+                                        <span class="status-badge status-{{ application.status }}">
+                                            {{ application.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {{ application.application_date|date:"M d, Y" }}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        No applications yet. Start tracking your job search!
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+<!-- Upcoming Interviews -->
+<div class="upcoming-interviews">
+
+    <div class="section-header">
+        <h4>Upcoming Interviews</h4>
+    </div>
+
+    <div class="table-responsive">
+        <table class="applications-table">
+
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Interview Round</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for interview in upcoming_interviews %}
+                    <tr>
+                        <td>{{ interview.application.company }}</td>
+                        <td>{{ interview.application.title }}</td>
+                        <td>{{ interview.get_round_display }}</td>
+                        <td>{{ interview.interview_date|date:"M d, Y" }}</td>
+                        <td>{{ interview.interview_time|time:"h:i A" }}</td>
+                        <td>{{ interview.get_interview_type_display }}</td>
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            No upcoming interviews scheduled.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+<!-- Upcoming and Overdue Follow-ups -->
+<div class="recent-applications">
+
+    <div class="section-header">
+        <h4>Upcoming & Overdue Follow-ups</h4>
+    </div>
+
+    <div class="table-responsive">
+        <table class="applications-table">
+
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Job Title</th>
+                    <th>Follow-up Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for followup in upcoming_followups %}
+                    <tr>
+                        <td>{{ followup.application.company }}</td>
+                        <td>{{ followup.application.title }}</td>
+                        <td>{{ followup.follow_up_date|date:"M d, Y" }}</td>
+                        <td>
+                            {% if followup.follow_up_date < today %}
+                                <span class="badge bg-danger">Overdue</span>
+                            {% else %}
+                                <span class="badge bg-primary">Upcoming</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            No upcoming or overdue follow-ups.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+<!-- Application Activity Chart -->
+<div class="recent-applications">
+
+    <div class="section-header">
+        <h4>Application Activity</h4>
+        <span>Last 7 days</span>
+    </div>
+
+    <div style="position: relative; height: 300px;">
+        <canvas id="applicationActivityChart"></canvas>
+    </div>
+
+</div>
+{{ activity_data|json_script:"activity-data" }}
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const activityElement = document.getElementById("activity-data");
+    const activityData = JSON.parse(activityElement.textContent);
+
+    const labels = activityData.map(item => item.application_date);
+    const totals = activityData.map(item => item.total);
+
+    const chartCanvas = document.getElementById("applicationActivityChart");
+
+    new Chart(chartCanvas, {
+        type: "line",
+
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Applications",
+                data: totals,
+                borderColor: "#2563eb",
+                backgroundColor: "rgba(37, 99, 235, 0.12)",
+                borderWidth: 3,
+                fill: true,
+                tension: 0.3
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

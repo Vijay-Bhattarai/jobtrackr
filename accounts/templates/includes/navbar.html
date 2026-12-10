@@ -1,0 +1,11 @@
+<header class="top-navbar">
+    <div class="navbar-left">
+<h5>{{ page_heading|default:"Dashboard" }}</h5>  
+  </div>
+
+    <div class="navbar-right">
+        <span class="welcome-text">
+            Welcome, {{ request.user.first_name|default:request.user.username }}
+        </span>
+    </div>
+</header>
