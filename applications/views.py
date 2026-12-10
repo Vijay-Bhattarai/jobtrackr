@@ -9,8 +9,12 @@ from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.decorators import api_view, permission_classes
 
-from .models import JobApplication
-from .serializers import JobApplicationSerializer
+from .models import JobApplication, Interview, FollowUp
+from .serializers import (
+    JobApplicationSerializer,
+    InterviewSerializer,
+    FollowUpSerializer,
+)
 
 class ApplicationPagination(PageNumberPagination):
     page_size = 10
@@ -158,3 +162,162 @@ def dashboard_api_view(request):
     }
 
     return Response(data)
+
+
+class InterviewListCreateAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        interviews = Interview.objects.filter(
+            application__user=request.user
+        ).select_related("application")
+
+        serializer = InterviewSerializer(interviews, many=True)
+        return Response(serializer.data)
+
+    def post(self, request):
+        serializer = InterviewSerializer(data=request.data)
+
+        if serializer.is_valid():
+            application = serializer.validated_data["application"]
+
+            if application.user != request.user:
+                return Response(
+                    {"detail": "You do not have permission to add an interview to this application."},
+                    status=status.HTTP_403_FORBIDDEN
+                )
+
+            serializer.save()
+            return Response(
+                serializer.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+class InterviewDetailAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self, request, pk):
+        return get_object_or_404(
+            Interview,
+            pk=pk,
+            application__user=request.user
+        )
+
+    def get(self, request, pk):
+        interview = self.get_object(request, pk)
+        serializer = InterviewSerializer(interview)
+        return Response(serializer.data)
+
+    def patch(self, request, pk):
+        interview = self.get_object(request, pk)
+        serializer = InterviewSerializer(
+            interview,
+            data=request.data,
+            partial=True
+        )
+
+        if serializer.is_valid():
+            application = serializer.validated_data.get(
+                "application",
+                interview.application
+            )
+
+            if application.user != request.user:
+                return Response(
+                    {"detail": "You do not have permission to move this interview to that application."},
+                    status=status.HTTP_403_FORBIDDEN
+                )
+
+            serializer.save()
+            return Response(serializer.data)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    def delete(self, request, pk):
+        interview = self.get_object(request, pk)
+        interview.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    
+    
+class FollowUpListCreateAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        follow_ups = FollowUp.objects.filter(
+            application__user=request.user
+        ).select_related("application")
+
+        serializer = FollowUpSerializer(follow_ups, many=True)
+        return Response(serializer.data)
+
+    def post(self, request):
+        serializer = FollowUpSerializer(data=request.data)
+
+        if serializer.is_valid():
+            application = serializer.validated_data["application"]
+
+            if application.user != request.user:
+                return Response(
+                    {"detail": "You do not have permission to add a follow-up to this application."},
+                    status=status.HTTP_403_FORBIDDEN
+                )
+
+            serializer.save()
+            return Response(
+                serializer.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+class FollowUpDetailAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self, request, pk):
+        return get_object_or_404(
+            FollowUp,
+            pk=pk,
+            application__user=request.user
+        )
+
+    def patch(self, request, pk):
+        follow_up = self.get_object(request, pk)
+
+        serializer = FollowUpSerializer(
+            follow_up,
+            data=request.data,
+            partial=True
+        )
+
+        if serializer.is_valid():
+            application = serializer.validated_data.get(
+                "application",
+                follow_up.application
+            )
+
+            if application.user != request.user:
+                return Response(
+                    {"detail": "You do not have permission to move this follow-up to that application."},
+                    status=status.HTTP_403_FORBIDDEN
+                )
+
+            serializer.save()
+            return Response(serializer.data)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
