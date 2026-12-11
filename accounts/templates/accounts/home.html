@@ -1,0 +1,532 @@
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>JobTrackr — Your Job Search, Finally Organized</title>
+
+    <meta name="description" content="JobTrackr helps job seekers track applications, manage interviews and stay on top of follow-ups in one simple workspace.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="{% static 'css/jobtrackr.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg jt-nav fixed-top">
+    <div class="container">
+
+        <a class="jt-logo" href="{% url 'home' %}">
+            <span class="jt-logo-mark"><i class="bi bi-check2"></i></span>
+            <span class="jt-word">Job<b>Trackr</b></span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button"
+                data-bs-toggle="collapse" data-bs-target="#jtNav"
+                aria-controls="jtNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <i class="bi bi-list fs-3"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="jtNav">
+
+            <ul class="navbar-nav mx-auto gap-lg-2">
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#how-it-works">How It Works</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+            </ul>
+
+            <div class="d-flex gap-2 py-3 py-lg-0">
+                <a href="{% url 'login' %}" class="btn jt-btn-ghost">Login</a>
+                <a href="{% url 'register' %}" class="btn jt-btn-primary">Get Started</a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+<header class="jt-hero">
+    <div class="container text-center">
+
+        <span class="jt-badge jt-reveal">
+            <i class="bi bi-stars"></i> Your personal job search workspace
+        </span>
+
+        <h1 class="jt-hero-title jt-reveal">
+            Your Job Search,<br>Finally Organized.
+        </h1>
+
+        <p class="jt-hero-sub jt-reveal">
+            Track every application, prepare for interviews, and stay on top
+            of follow-ups — all from one simple workspace.
+        </p>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 jt-reveal">
+            <a href="{% url 'register' %}" class="btn jt-btn-primary btn-lg">
+                Get Started Free <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+
+            <a href="{% url 'login' %}" class="btn jt-btn-outline btn-lg">
+                Sign In
+            </a>
+        </div>
+
+        <p class="jt-hero-note jt-reveal">
+            Free to use · No credit card required
+        </p>
+
+
+        <!-- Dashboard Preview -->
+        <div class="jt-preview jt-reveal">
+            <div class="jt-window">
+
+                <div class="jt-window-bar">
+                    <span></span><span></span><span></span>
+                    <div class="jt-url">app.jobtrackr.com/dashboard</div>
+                </div>
+
+                <div class="jt-app">
+
+                    <aside class="jt-sidebar d-none d-md-flex">
+
+                        <div class="jt-logo small">
+                            <span class="jt-logo-mark"><i class="bi bi-check2"></i></span>
+                            <span class="jt-word">Job<b>Trackr</b></span>
+                        </div>
+
+                        <a class="active"><i class="bi bi-grid"></i> Dashboard</a>
+                        <a><i class="bi bi-briefcase"></i> Applications</a>
+                        <a><i class="bi bi-calendar-event"></i> Interviews</a>
+                        <a><i class="bi bi-bell"></i> Follow-ups</a>
+                        <a><i class="bi bi-clock-history"></i> History</a>
+
+                        <div class="jt-sidebar-user">
+                            <span class="jt-avatar">AS</span>
+                            <div>
+                                <strong>Alex Sharma</strong>
+                                <small>Frontend Developer</small>
+                            </div>
+                        </div>
+
+                    </aside>
+
+                    <main class="jt-main text-start">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h6 class="mb-0 fw-semibold">Good morning, Alex</h6>
+                                <small class="text-secondary">Here's your job search at a glance.</small>
+                            </div>
+                            <span class="jt-chip-btn">
+                                <i class="bi bi-plus-lg"></i> Add application
+                            </span>
+                        </div>
+
+                        <div class="jt-stats">
+                            <div class="jt-stat">
+                                <small>Total Applications</small>
+                                <strong>48</strong>
+                                <em class="up">+6 this week</em>
+                            </div>
+
+                            <div class="jt-stat">
+                                <small>Applied</small>
+                                <strong>29</strong>
+                                <em>60% of total</em>
+                            </div>
+
+                            <div class="jt-stat">
+                                <small>Interviews</small>
+                                <strong>11</strong>
+                                <em class="up">+2 this week</em>
+                            </div>
+
+                            <div class="jt-stat">
+                                <small>Offers</small>
+                                <strong>2</strong>
+                                <em class="up">New</em>
+                            </div>
+
+                            <div class="jt-stat">
+                                <small>Rejected</small>
+                                <strong>6</strong>
+                                <em>12.5%</em>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mt-0">
+
+                            <div class="col-lg-7">
+
+                                <div class="jt-panel">
+                                    <div class="jt-panel-head">
+                                        <span>Application activity</span>
+                                        <small>Last 8 weeks</small>
+                                    </div>
+
+                                    <div class="jt-chart">
+                                        <div style="--h:35%"><i></i><b>W1</b></div>
+                                        <div style="--h:55%"><i></i><b>W2</b></div>
+                                        <div style="--h:42%"><i></i><b>W3</b></div>
+                                        <div style="--h:70%"><i></i><b>W4</b></div>
+                                        <div style="--h:60%"><i></i><b>W5</b></div>
+                                        <div style="--h:85%"><i></i><b>W6</b></div>
+                                        <div style="--h:65%"><i></i><b>W7</b></div>
+                                        <div style="--h:95%" class="cur"><i></i><b>W8</b></div>
+                                    </div>
+                                </div>
+
+                                <div class="jt-panel mt-3">
+                                    <div class="jt-panel-head">
+                                        <span>Recent applications</span>
+                                        <small>View all</small>
+                                    </div>
+
+                                    <table class="jt-table">
+                                        <tr>
+                                            <td><span class="jt-co" style="--c:#4f46e5">S</span>Stripe<small>Frontend Engineer</small></td>
+                                            <td class="d-none d-sm-table-cell">Dec 9</td>
+                                            <td><span class="jt-status interview">Interview</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="jt-co" style="--c:#0ea5e9">A</span>Atlassian<small>UI Developer</small></td>
+                                            <td class="d-none d-sm-table-cell">Dec 8</td>
+                                            <td><span class="jt-status applied">Applied</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="jt-co" style="--c:#16a34a">S</span>Shopify<small>React Developer</small></td>
+                                            <td class="d-none d-sm-table-cell">Dec 5</td>
+                                            <td><span class="jt-status offer">Offer</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="jt-co" style="--c:#64748b">N</span>Notion<small>Product Engineer</small></td>
+                                            <td class="d-none d-sm-table-cell">Dec 2</td>
+                                            <td><span class="jt-status rejected">Rejected</span></td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-5">
+
+                                <div class="jt-panel">
+                                    <div class="jt-panel-head">
+                                        <span>Upcoming interviews</span>
+                                        <small>2 this week</small>
+                                    </div>
+
+                                    <div class="jt-event">
+                                        <div class="jt-date"><b>12</b>DEC</div>
+                                        <div>
+                                            <strong>Stripe · Technical round</strong>
+                                            <small>10:30 AM · Google Meet</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="jt-event">
+                                        <div class="jt-date"><b>15</b>DEC</div>
+                                        <div>
+                                            <strong>Linear · Hiring manager</strong>
+                                            <small>2:00 PM · Zoom</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="jt-panel mt-3">
+                                    <div class="jt-panel-head">
+                                        <span>Follow-up reminders</span>
+                                        <small>3 pending</small>
+                                    </div>
+
+                                    <div class="jt-todo">
+                                        <i class="bi bi-circle"></i>
+                                        <div>
+                                            <strong>Email Atlassian recruiter</strong>
+                                            <small class="due">Due today</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="jt-todo">
+                                        <i class="bi bi-circle"></i>
+                                        <div>
+                                            <strong>Send thank-you note to Stripe</strong>
+                                            <small>Tomorrow</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="jt-todo done">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <div>
+                                            <strong>Check in with Vercel</strong>
+                                            <small>Completed</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </main>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- Features -->
+<section id="features" class="jt-section">
+    <div class="container">
+
+        <div class="jt-head jt-reveal">
+            <span class="jt-eyebrow">Features</span>
+            <h2>Everything you need to run your job search</h2>
+            <p>Replace scattered spreadsheets, notes and inbox searches with one focused workspace.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4 jt-reveal">
+                <div class="jt-card">
+                    <div class="jt-icon"><i class="bi bi-briefcase"></i></div>
+                    <h3>Job Application Tracking</h3>
+                    <p>Save every role you apply for with company, position, job link, salary and notes in one place.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 jt-reveal">
+                <div class="jt-card">
+                    <div class="jt-icon"><i class="bi bi-calendar-event"></i></div>
+                    <h3>Interview Management</h3>
+                    <p>Schedule interview rounds, keep preparation notes and know exactly what's coming next.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 jt-reveal">
+                <div class="jt-card">
+                    <div class="jt-icon"><i class="bi bi-bell"></i></div>
+                    <h3>Follow-up Reminders</h3>
+                    <p>Set reminders to follow up with recruiters so no opportunity goes quiet because you forgot.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 jt-reveal">
+                <div class="jt-card">
+                    <div class="jt-icon"><i class="bi bi-kanban"></i></div>
+                    <h3>Application Status Management</h3>
+                    <p>Move applications from Applied to Interview, Offer or Rejected and always see where you stand.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 jt-reveal">
+                <div class="jt-card">
+                    <div class="jt-icon"><i class="bi bi-bar-chart"></i></div>
+                    <h3>Job Search Dashboard</h3>
+                    <p>A clear overview of totals, response rates and weekly activity to keep your momentum.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 jt-reveal">
+                <div class="jt-card">
+                    <div class="jt-icon"><i class="bi bi-clock-history"></i></div>
+                    <h3>Application History</h3>
+                    <p>A full timeline of every update, so you can recall details before any conversation.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- How It Works -->
+<section id="how-it-works" class="jt-section jt-alt">
+    <div class="container">
+
+        <div class="jt-head jt-reveal">
+            <span class="jt-eyebrow">How It Works</span>
+            <h2>Three steps to an organized search</h2>
+            <p>JobTrackr isn't a job board. Keep applying wherever you like — we keep it all organized.</p>
+        </div>
+
+        <div class="row g-4 jt-steps">
+
+            <div class="col-md-4 jt-reveal">
+                <div class="jt-step">
+                    <span class="jt-num">01</span>
+                    <i class="bi bi-search"></i>
+                    <h3>Find a job</h3>
+                    <p>Discover roles on LinkedIn, company career pages or any platform you prefer.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 jt-reveal">
+                <div class="jt-step">
+                    <span class="jt-num">02</span>
+                    <i class="bi bi-journal-plus"></i>
+                    <h3>Record it in JobTrackr</h3>
+                    <p>Add the application in seconds with the company, role, link and date.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 jt-reveal">
+                <div class="jt-step">
+                    <span class="jt-num">03</span>
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <h3>Track your progress</h3>
+                    <p>Manage interviews, follow-ups and status changes until you land the offer.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Benefits -->
+<section id="about" class="jt-section">
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-5 jt-reveal">
+                <span class="jt-eyebrow">Why JobTrackr</span>
+                <h2 class="jt-h2">Less chaos. More interviews.</h2>
+
+                <p class="text-secondary fs-5">
+                    Job searching is stressful enough. JobTrackr gives you a
+                    calm, structured system so you can focus on what matters
+                    — showing up prepared.
+                </p>
+
+                <a href="{% url 'register' %}" class="btn jt-btn-primary mt-2">
+                    Start organizing <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="row g-3">
+
+                    <div class="col-sm-6 jt-reveal">
+                        <div class="jt-benefit">
+                            <i class="bi bi-folder-check"></i>
+                            <h4>Stay organized</h4>
+                            <p>Every application, link and note in one searchable place.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 jt-reveal">
+                        <div class="jt-benefit">
+                            <i class="bi bi-alarm"></i>
+                            <h4>Never miss a follow-up</h4>
+                            <p>Timely reminders keep conversations with recruiters alive.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 jt-reveal">
+                        <div class="jt-benefit">
+                            <i class="bi bi-person-video3"></i>
+                            <h4>Prepare for interviews</h4>
+                            <p>Keep notes, questions and research for every round.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 jt-reveal">
+                        <div class="jt-benefit">
+                            <i class="bi bi-pie-chart"></i>
+                            <h4>Understand your progress</h4>
+                            <p>See what's working and where to focus your energy.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Final CTA -->
+<section class="jt-section pt-0">
+    <div class="container">
+
+        <div class="jt-cta jt-reveal">
+            <h2>Take Control of Your Job Search.</h2>
+            <p>Join job seekers who replaced messy spreadsheets with a workspace built for the search.</p>
+
+            <a href="{% url 'register' %}" class="btn jt-btn-light btn-lg">
+                Get Started Free <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="jt-footer">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+                <a class="jt-logo" href="{% url 'home' %}">
+                    <span class="jt-logo-mark"><i class="bi bi-check2"></i></span>
+                    <span class="jt-word">Job<b>Trackr</b></span>
+                </a>
+
+                <p class="mt-3 text-secondary">
+                    A personal workspace to track job applications, interviews
+                    and follow-ups — so you can focus on landing the right role.
+                </p>
+            </div>
+
+            <div class="col-6 col-lg-2 offset-lg-1">
+                <h6>Product</h6>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">About</a>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6>Account</h6>
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Get Started</a>
+            </div>
+
+        </div>
+
+        <div class="jt-footer-bottom">
+            © {% now "Y" %} JobTrackr. All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/jobtrackr.js' %}"></script>
+
+</body>
+</html>

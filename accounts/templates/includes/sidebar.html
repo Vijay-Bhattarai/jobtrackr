@@ -8,21 +8,14 @@
             Dashboard
         </a>
 
-        <a href="#">
-            My Applications
-        </a>
+    <a href="{% url 'my_applications' %}">
+    My Applications
+</a>
+       <a href="{% url 'interviews' %}">Interviews</a>
 
-        <a href="#">
-            Interviews
-        </a>
+     <a href="{% url 'followups' %}">Follow-ups</a>
 
-        <a href="#">
-            Follow-ups
-        </a>
-
-        <a href="#">
-            Settings
-        </a>
+        <a href="{% url 'settings' %}">Settings</a>
     </nav>
 
     <div class="sidebar-footer">

@@ -7,9 +7,21 @@ from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
 from django.db.models import Count
-
-from .forms import UserRegistrationForm, UserLoginForm
+from django.contrib import messages
+from .forms import (
+    UserRegistrationForm,
+    UserLoginForm,
+    ProfileUpdateForm,
+)
 from applications.models import JobApplication, Interview, FollowUp
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth import update_session_auth_hash
+
+def home_view(request):
+    if request.user.is_authenticated:
+        return redirect("dashboard")
+
+    return render(request, "accounts/home.html")
 
 
 def register_view(request):
@@ -127,5 +139,86 @@ def dashboard_view(request):
     return render(
         request,
         "accounts/dashboard.html",
+        context
+    )
+
+
+@login_required
+def settings_view(request):
+    if request.method == "POST":
+        form = ProfileUpdateForm(
+            request.POST,
+            instance=request.user
+        )
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request,
+                "Your profile was updated successfully."
+            )
+            return redirect("settings")
+
+    else:
+        form = ProfileUpdateForm(instance=request.user)
+
+    context = {
+        "form": form,
+        "username": request.user.username,
+    }
+
+    return render(
+        request,
+        "accounts/settings.html",
+        context
+    )
+
+
+@login_required
+def change_password_view(request):
+    if request.method == "POST":
+        form = PasswordChangeForm(
+            user=request.user,
+            data=request.POST
+        )
+
+        if form.is_valid():
+            user = form.save()
+
+            update_session_auth_hash(request, user)
+
+            messages.success(
+                request,
+                "Your password was changed successfully."
+            )
+
+            return redirect("settings")
+
+    else:
+        form = PasswordChangeForm(user=request.user)
+
+    return render(
+        request,
+        "accounts/change_password.html",
+        {"form": form}
+    )
+
+
+@login_required
+def followups_page_view(request):
+    followups = (
+        FollowUp.objects
+        .filter(application__user=request.user)
+        .select_related("application")
+        .order_by("follow_up_date")
+    )
+
+    context = {
+        "followups": followups,
+    }
+
+    return render(
+        request,
+        "applications/followups.html",
         context
     )

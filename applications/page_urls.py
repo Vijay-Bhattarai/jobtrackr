@@ -1,0 +1,71 @@
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path(
+        "my-applications/",
+        views.my_applications_view,
+        name="my_applications"
+    ),
+    path(
+        "applications/<int:pk>/",
+        views.application_detail_view,
+        name="application_detail"
+    ),
+    path(
+        "applications/<int:pk>/edit/",
+        views.edit_application_view,
+        name="edit_application"
+    ),
+    path(
+        "applications/<int:pk>/delete/",
+        views.delete_application_view,
+        name="delete_application"
+    ),
+    path(
+        "applications/add/",
+        views.add_application_view,
+        name="add_application"
+    ),
+    path(
+        "interviews/",
+        views.interviews_page_view,
+        name="interviews"
+    ),
+    path(
+    "applications/<int:application_pk>/interviews/add/",
+    views.add_interview_view,
+    name="add_interview",
+),
+    path(
+    "interviews/<int:pk>/edit/",
+    views.edit_interview_view,
+    name="edit_interview",
+),
+    path(
+        "follow-ups/",
+        views.followups_page_view,
+        name="followups"
+    ),
+    path(
+    "interviews/<int:pk>/delete/",
+    views.delete_interview_view,
+    name="delete_interview",
+),
+    path(
+    "applications/<int:application_pk>/follow-ups/add/",
+    views.add_followup_view,
+    name="add_followup",
+),
+    path(
+    "follow-ups/<int:pk>/edit/",
+    views.edit_followup_view,
+    name="edit_followup",
+),
+    path(
+    "follow-ups/<int:pk>/delete/",
+    views.delete_followup_view,
+    name="delete_followup",
+),
+]

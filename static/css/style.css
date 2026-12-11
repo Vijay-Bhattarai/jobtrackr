@@ -269,3 +269,14 @@ body {
     padding: 30px !important;
     color: #94a3b8 !important;
 }
+
+
+/* Interview action button */
+.section-header a.btn {
+    text-decoration: none !important;
+    display: inline-block;
+}
+
+.section-header a.btn:hover {
+    text-decoration: none !important;
+}

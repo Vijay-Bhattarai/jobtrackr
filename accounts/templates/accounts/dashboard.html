@@ -63,7 +63,7 @@
 
                 <div class="section-header">
                     <h4>Recent Applications</h4>
-                    <a href="#">View All</a>
+                    <a href="{% url 'my_applications' %}">View All</a>
                 </div>
 
                 <div class="table-responsive">
@@ -107,114 +107,124 @@
                 </div>
 
             </div>
-<!-- Upcoming Interviews -->
-<div class="upcoming-interviews">
 
-    <div class="section-header">
-        <h4>Upcoming Interviews</h4>
-    </div>
+            <!-- Upcoming Interviews -->
+            <div class="recent-applications">
 
-    <div class="table-responsive">
-        <table class="applications-table">
+                <div class="section-header">
+                    <h4>Upcoming Interviews</h4>
+                    <a href="{% url 'interviews' %}">View All</a>
+                </div>
 
-            <thead>
-                <tr>
-                    <th>Company</th>
-                    <th>Job Title</th>
-                    <th>Interview Round</th>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Type</th>
-                </tr>
-            </thead>
+                <div class="table-responsive">
+                    <table class="applications-table">
 
-            <tbody>
-                {% for interview in upcoming_interviews %}
-                    <tr>
-                        <td>{{ interview.application.company }}</td>
-                        <td>{{ interview.application.title }}</td>
-                        <td>{{ interview.get_round_display }}</td>
-                        <td>{{ interview.interview_date|date:"M d, Y" }}</td>
-                        <td>{{ interview.interview_time|time:"h:i A" }}</td>
-                        <td>{{ interview.get_interview_type_display }}</td>
-                    </tr>
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Job Title</th>
+                                <th>Interview Round</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
 
-                {% empty %}
-                    <tr>
-                        <td colspan="6" class="empty-state">
-                            No upcoming interviews scheduled.
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
+                        <tbody>
+                            {% for interview in upcoming_interviews %}
+                                <tr>
+                                    <td>{{ interview.application.company }}</td>
+                                    <td>{{ interview.application.title }}</td>
+                                    <td>{{ interview.get_round_display }}</td>
+                                    <td>{{ interview.interview_date|date:"M d, Y" }}</td>
+                                    <td>{{ interview.interview_time|time:"h:i A" }}</td>
+                                    <td>{{ interview.get_interview_type_display }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6" class="empty-state">
+                                        No upcoming interviews scheduled.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
 
-        </table>
-    </div>
+                    </table>
+                </div>
 
-</div>
+            </div>
 
-<!-- Upcoming and Overdue Follow-ups -->
-<div class="recent-applications">
+            <!-- Upcoming and Overdue Follow-ups -->
+            <div class="recent-applications">
 
-    <div class="section-header">
-        <h4>Upcoming & Overdue Follow-ups</h4>
-    </div>
+                <div class="section-header">
+                    <h4>Upcoming &amp; Overdue Follow-ups</h4>
+                    <a href="{% url 'followups' %}">View All</a>
+                </div>
 
-    <div class="table-responsive">
-        <table class="applications-table">
+                <div class="table-responsive">
+                    <table class="applications-table">
 
-            <thead>
-                <tr>
-                    <th>Company</th>
-                    <th>Job Title</th>
-                    <th>Follow-up Date</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Job Title</th>
+                                <th>Follow-up Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
 
-            <tbody>
-                {% for followup in upcoming_followups %}
-                    <tr>
-                        <td>{{ followup.application.company }}</td>
-                        <td>{{ followup.application.title }}</td>
-                        <td>{{ followup.follow_up_date|date:"M d, Y" }}</td>
-                        <td>
-                            {% if followup.follow_up_date < today %}
-                                <span class="badge bg-danger">Overdue</span>
-                            {% else %}
-                                <span class="badge bg-primary">Upcoming</span>
-                            {% endif %}
-                        </td>
-                    </tr>
+                        <tbody>
+                            {% for followup in upcoming_followups %}
+                                <tr>
+                                    <td>{{ followup.application.company }}</td>
+                                    <td>{{ followup.application.title }}</td>
+                                    <td>
+                                        {{ followup.follow_up_date|date:"M d, Y" }}
+                                    </td>
+                                    <td>
+                                        {% if followup.follow_up_date < today %}
+                                            <span class="badge bg-danger">
+                                                Overdue
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-primary">
+                                                Upcoming
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
 
-                {% empty %}
-                    <tr>
-                        <td colspan="4" class="empty-state">
-                            No upcoming or overdue follow-ups.
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        No upcoming or overdue follow-ups.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
 
-        </table>
-    </div>
+                    </table>
+                </div>
 
-</div>
+            </div>
 
-<!-- Application Activity Chart -->
-<div class="recent-applications">
+            <!-- Application Activity Chart -->
+            <div class="recent-applications">
 
-    <div class="section-header">
-        <h4>Application Activity</h4>
-        <span>Last 7 days</span>
-    </div>
+                <div class="section-header">
+                    <h4>Application Activity</h4>
+                    <span>Last 7 days</span>
+                </div>
 
-    <div style="position: relative; height: 300px;">
-        <canvas id="applicationActivityChart"></canvas>
-    </div>
+                <div style="position: relative; height: 300px;">
+                    <canvas id="applicationActivityChart"></canvas>
+                </div>
 
-</div>
-{{ activity_data|json_script:"activity-data" }}
+            </div>
+
+            {{ activity_data|json_script:"activity-data" }}
+
         </section>
 
     </main>
@@ -223,21 +233,29 @@
 
 {% endblock %}
 
+
 {% block extra_js %}
+
 <script>
+    // Read the activity data supplied by Django.
     const activityElement = document.getElementById("activity-data");
+
     const activityData = JSON.parse(activityElement.textContent);
 
+    // Prepare chart labels and values.
     const labels = activityData.map(item => item.application_date);
     const totals = activityData.map(item => item.total);
 
+    // Find the chart canvas.
     const chartCanvas = document.getElementById("applicationActivityChart");
 
+    // Create the application activity chart.
     new Chart(chartCanvas, {
         type: "line",
 
         data: {
             labels: labels,
+
             datasets: [{
                 label: "Applications",
                 data: totals,
@@ -256,6 +274,7 @@
             scales: {
                 y: {
                     beginAtZero: true,
+
                     ticks: {
                         precision: 0
                     }
@@ -264,4 +283,5 @@
         }
     });
 </script>
+
 {% endblock %}

@@ -1,0 +1,246 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Applications | JobTrackr{% endblock %}
+
+{% block content %}
+
+<div class="app-layout">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="main-content">
+
+        {% include "includes/navbar.html" with page_heading="My Applications" %}
+
+        <section class="dashboard-content">
+
+            <div class="welcome-section">
+                <a
+    href="{% url 'add_application' %}"
+    class="btn btn-primary"
+>
+    + Add Application
+</a>
+                <h2>My Applications</h2>
+                <p>Manage and track all your job applications.</p>
+            </div>
+
+            <!-- Search and filters -->
+            <div class="recent-applications">
+
+                <form method="GET" class="row g-3 align-items-end">
+
+                    <div class="col-md-4">
+                        <label for="search" class="form-label">
+                            Search
+                        </label>
+
+                        <input
+                            type="text"
+                            name="search"
+                            id="search"
+                            class="form-control"
+                            placeholder="Company or job title"
+                            value="{{ search_query }}"
+                        >
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="status" class="form-label">
+                            Status
+                        </label>
+
+                        <select
+                            name="status"
+                            id="status"
+                            class="form-select"
+                        >
+                            <option value="">All statuses</option>
+
+                            {% for value, label in status_choices %}
+                                <option
+                                    value="{{ value }}"
+                                    {% if selected_status == value %}selected{% endif %}
+                                >
+                                    {{ label }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="ordering" class="form-label">
+                            Sort by date
+                        </label>
+
+                        <select
+                            name="ordering"
+                            id="ordering"
+                            class="form-select"
+                        >
+                            <option
+                                value="-application_date"
+                                {% if ordering == "-application_date" %}selected{% endif %}
+                            >
+                                Newest first
+                            </option>
+
+                            <option
+                                value="application_date"
+                                {% if ordering == "application_date" %}selected{% endif %}
+                            >
+                                Oldest first
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Apply
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Applications table -->
+            <div class="recent-applications">
+
+                <div class="section-header">
+                    <h4>All Applications</h4>
+
+                    <span>
+                        {{ page_obj.paginator.count }} applications
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="applications-table">
+
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Job Title</th>
+                                <th>Location</th>
+                                <th>Applied Date</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Follow-up</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for application in page_obj %}
+
+                                <tr>
+                                    <td>{{ application.company }}</td>
+
+                                    <td>{{ application.title }}</td>
+
+                                    <td>
+                                        {{ application.location|default:"—" }}
+                                    </td>
+
+                                    <td>
+                                        {{ application.application_date|date:"M d, Y" }}
+                                    </td>
+
+                                    <td>
+                                        {{ application.get_status_display }}
+                                    </td>
+
+                                    <td>
+                                        {{ application.get_priority_display }}
+                                    </td>
+
+                                    <td>
+                                        {% if application.follow_up_date %}
+                                            {{ application.follow_up_date|date:"M d, Y" }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+
+                                    <!-- View application details -->
+                                    <td>
+                                        <a
+                                            href="{% url 'application_detail' application.pk %}"
+                                            class="btn btn-sm btn-outline-primary"
+                                        >
+                                            View
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <tr>
+                                    <td colspan="8" class="empty-state">
+                                        No applications found.
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Pagination -->
+                {% if page_obj.has_other_pages %}
+
+                    <nav class="mt-4" aria-label="Applications pagination">
+
+                        <ul class="pagination justify-content-center">
+
+                            {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a
+                                        class="page-link"
+                                        href="?page={{ page_obj.previous_page_number }}&search={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&ordering={{ ordering|urlencode }}"
+                                    >
+                                        Previous
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                            <li class="page-item active">
+                                <span class="page-link">
+                                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                                </span>
+                            </li>
+
+                            {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a
+                                        class="page-link"
+                                        href="?page={{ page_obj.next_page_number }}&search={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&ordering={{ ordering|urlencode }}"
+                                    >
+                                        Next
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                        </ul>
+
+                    </nav>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

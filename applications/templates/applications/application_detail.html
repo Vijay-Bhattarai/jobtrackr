@@ -1,0 +1,324 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ application.title }} | JobTrackr{% endblock %}
+
+{% block content %}
+
+<div class="app-layout">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="main-content">
+
+        {% include "includes/navbar.html" with page_heading="Application Details" %}
+
+        <section class="dashboard-content">
+
+            <!-- Application heading -->
+            <div class="welcome-section">
+
+                <a href="{% url 'edit_application' application.pk %}" class="btn btn-primary">
+                    Edit Application
+                </a>
+
+                <a href="{% url 'delete_application' application.pk %}" class="btn btn-danger">
+                    Delete Application
+                </a>
+
+                <h2>{{ application.title }}</h2>
+
+                <p>
+                    {{ application.company }} ·
+                    {{ application.location|default:"Location not specified" }}
+                </p>
+
+            </div>
+
+            <!-- Main application information -->
+            <div class="recent-applications">
+
+                <div class="section-header">
+                    <h4>Application Information</h4>
+
+                    <a href="{% url 'my_applications' %}">
+                        Back to Applications
+                    </a>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <strong>Company</strong>
+                        <p>{{ application.company }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Job Title</strong>
+                        <p>{{ application.title }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Location</strong>
+                        <p>{{ application.location|default:"—" }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Employment Type</strong>
+                        <p>{{ application.get_employment_type_display|default:"—" }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Application Date</strong>
+                        <p>{{ application.application_date|date:"M d, Y" }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Status</strong>
+                        <p>{{ application.get_status_display }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Priority</strong>
+                        <p>{{ application.get_priority_display }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Source</strong>
+                        <p>{{ application.get_source_display }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Salary Range</strong>
+                        <p>{{ application.salary_range|default:"—" }}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Follow-up Date</strong>
+                        <p>
+                            {% if application.follow_up_date %}
+                                {{ application.follow_up_date|date:"M d, Y" }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="col-12">
+                        <strong>Original Job URL</strong>
+                        <p>
+                            {% if application.original_url %}
+                                <a href="{{ application.original_url }}" target="_blank" rel="noopener noreferrer">
+                                    View Original Job Posting
+                                </a>
+                            {% else %}
+                                —
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="col-12">
+                        <strong>Description</strong>
+                        <p>{{ application.description|default:"No description provided."|linebreaksbr }}</p>
+                    </div>
+
+                    <div class="col-12">
+                        <strong>Notes</strong>
+                        <p>{{ application.notes|default:"No notes added."|linebreaksbr }}</p>
+                    </div>
+
+                    <div class="col-12">
+                        <strong>Created</strong>
+                        <p>{{ application.created_at|date:"M d, Y H:i" }}</p>
+                    </div>
+
+                    <div class="col-12">
+                        <strong>Last Updated</strong>
+                        <p>{{ application.updated_at|date:"M d, Y H:i" }}</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Interview history -->
+            <div class="recent-applications">
+
+                <div class="section-header">
+                    <h4>Interview History</h4>
+
+                    <a
+                        href="{% url 'add_interview' application.pk %}"
+                        class="btn btn-primary"
+                        style="text-decoration: none !important; border-bottom: none !important;"
+                    >
+                        Add Interview
+                    </a>
+                </div>
+
+                {% for interview in interviews %}
+
+                    <div class="border-bottom py-3">
+
+                        <h6>{{ interview.get_round_display }} Interview</h6>
+
+                        <div class="mb-3">
+                            <a
+                                href="{% url 'edit_interview' interview.pk %}"
+                                class="btn btn-sm btn-outline-primary"
+                                style="text-decoration: none;"
+                            >
+                                Edit Interview
+                            </a>
+
+                            <a
+                                href="{% url 'delete_interview' interview.pk %}"
+                                class="btn btn-sm btn-outline-danger"
+                                style="text-decoration: none;"
+                            >
+                                Delete Interview
+                            </a>
+                        </div>
+
+                        <p class="mb-1">
+                            <strong>Date:</strong>
+                            {{ interview.interview_date|date:"M d, Y" }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Time:</strong>
+                            {{ interview.interview_time|default:"—" }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Type:</strong>
+                            {{ interview.get_interview_type_display }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Status:</strong>
+                            {{ interview.get_status_display }}
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Notes:</strong>
+                            {{ interview.notes|default:"—"|linebreaksbr }}
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Feedback:</strong>
+                            {{ interview.feedback|default:"—"|linebreaksbr }}
+                        </p>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No interviews recorded yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Follow-up history -->
+            <div class="recent-applications">
+
+                <div class="section-header">
+                    <h4>Follow-up History</h4>
+
+                    <a
+                        href="{% url 'add_followup' application.pk %}"
+                        class="btn btn-primary"
+                        style="text-decoration: none;"
+                    >
+                        Add Follow-up
+                    </a>
+                </div>
+
+                {% for follow_up in follow_ups %}
+
+                    <div class="border-bottom py-3">
+
+                        <p class="mb-1">
+                            <strong>Date:</strong>
+                            {{ follow_up.follow_up_date|date:"M d, Y" }}
+                        </p>
+<a
+    href="{% url 'edit_followup' follow_up.pk %}"
+    class="btn btn-sm btn-outline-primary mb-3"
+    style="text-decoration: none;"
+>
+    Edit Follow-up
+</a>
+<a
+    href="{% url 'delete_followup' follow_up.pk %}"
+    class="btn btn-sm btn-outline-danger mb-3"
+    style="text-decoration: none;"
+>
+    Delete Follow-up
+</a>
+                        <p class="mb-1">
+                            <strong>Status:</strong>
+
+                            {% if follow_up.is_completed %}
+                                Completed
+                            {% else %}
+                                Pending
+                            {% endif %}
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Notes:</strong>
+                            {{ follow_up.notes|default:"—"|linebreaksbr }}
+                        </p>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No follow-ups recorded yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Application activity history -->
+            <div class="recent-applications">
+
+                <div class="section-header">
+                    <h4>Activity History</h4>
+                </div>
+
+                {% for activity in activities %}
+
+                    <div class="border-bottom py-3">
+
+                        <p class="mb-1">
+                            <strong>{{ activity.get_activity_type_display }}</strong>
+                        </p>
+
+                        <p class="mb-1">
+                            {{ activity.description }}
+                        </p>
+
+                        <small class="text-muted">
+                            {{ activity.created_at|date:"M d, Y H:i" }}
+                        </small>
+
+                    </div>
+
+                {% empty %}
+
+                    <p>No activity recorded yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

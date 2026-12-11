@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Follow-up | JobTrackr{% endblock %}
+
+{% block content %}
+
+<div class="app-layout">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="main-content">
+
+        {% include "includes/navbar.html" with page_heading="Edit Follow-up" %}
+
+        <div class="dashboard-content">
+
+            <div class="welcome-section mb-4">
+                <h2>Edit Follow-up</h2>
+
+                <p>
+                    Update the follow-up for
+                    <strong>{{ application.title }}</strong>
+                    at
+                    <strong>{{ application.company }}</strong>.
+                </p>
+            </div>
+
+            <div class="recent-applications">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+
+                        <div class="mb-3">
+
+                            <label
+                                for="{{ field.id_for_label }}"
+                                class="form-label"
+                            >
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                    <div class="mt-4">
+
+                        <button type="submit" class="btn btn-primary">
+                            Update Follow-up
+                        </button>
+
+                        <a
+                            href="{% url 'application_detail' application.pk %}"
+                            class="btn btn-outline-secondary"
+                            style="text-decoration: none;"
+                        >
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Application | JobTrackr{% endblock %}
+
+{% block content %}
+
+<div class="app-layout">
+
+    {% include "includes/sidebar.html" %}
+
+    <main class="main-content">
+
+        {% include "includes/navbar.html" with page_heading="Delete Application" %}
+
+        <div class="dashboard-content">
+
+            <div class="recent-applications">
+
+                <h3>Delete Application?</h3>
+
+                <p>
+                    Are you sure you want to delete
+                    <strong>{{ application.title }}</strong>
+                    at
+                    <strong>{{ application.company }}</strong>?
+                </p>
+
+                <p class="text-danger">
+                    This action cannot be undone. Related interviews,
+                    follow-ups and activity records will also be deleted.
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger">
+                        Yes, Delete Application
+                    </button>
+
+                    <a
+                        href="{% url 'application_detail' application.pk %}"
+                        class="btn btn-outline-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
