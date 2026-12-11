@@ -1,31 +1,116 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | JobTrackr</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
 </head>
+
 <body>
 
-    <h1>Welcome back to JobTrackr</h1>
+<div class="auth-wrapper">
 
-    <form method="POST">
-        {% csrf_token %}
+    <section class="auth-brand">
 
-        {{ form.as_p }}
+        <a href="{% url 'home' %}" class="brand-logo">
+            JobTrackr
+        </a>
 
-        <button type="submit">Login</button>
-    </form>
+        <div class="brand-content">
 
-    <p>
-        Don't have an account?
-        <a href="{% url 'register' %}">Create an account</a>
-    </p>
-    
-    <p>
-    <a href="{% url 'password_reset' %}">Forgot your password?</a>
-</p>
+            <h1>Your job search, organized.</h1>
+
+            <p>
+                Keep your applications, interviews, and follow-ups
+                organized in one simple workspace.
+            </p>
+
+            <div class="brand-features">
+
+                <div class="brand-feature">
+                    <span>✓</span>
+                    Everything in one place
+                </div>
+
+                <div class="brand-feature">
+                    <span>✓</span>
+                    Stay organized and focused
+                </div>
+
+                <div class="brand-feature">
+                    <span>✓</span>
+                    Keep track of your progress
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            © {% now "Y" %} JobTrackr. All rights reserved.
+        </div>
+
+    </section>
+
+    <section class="auth-form-section">
+
+        <div class="auth-card">
+
+            <a href="{% url 'home' %}" class="mobile-logo">
+                JobTrackr
+            </a>
+
+            <div class="auth-heading">
+                <h2>Welcome back</h2>
+                <p>
+                    Sign in to continue managing your job search.
+                </p>
+            </div>
+
+            <form method="POST" class="auth-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {{ form.as_p }}
+
+                <div class="auth-links">
+                    <a href="{% url 'password_reset' %}">
+                        Forgot your password?
+                    </a>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    Sign In →
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'register' %}">
+                    Create an account
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
 
 </body>
 </html>

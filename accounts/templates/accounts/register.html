@@ -1,27 +1,106 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register | JobTrackr</title>
+
+    <title>Create Account | JobTrackr</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
 </head>
+
 <body>
 
-    <h1>Create your JobTrackr account</h1>
+<div class="auth-wrapper">
 
-    <form method="POST">
-        {% csrf_token %}
+    <section class="auth-brand">
 
-        {{ form.as_p }}
+        <a href="{% url 'home' %}" class="brand-logo">
+            <i class="bi bi-briefcase-fill"></i> JobTrackr
+        </a>
 
-        <button type="submit">Create Account</button>
-    </form>
+        <div class="brand-content">
 
-    <p>
-        Already have an account?
-      <a href="{% url 'login' %}">Login</a>
-    </p>
+            <h1>Take control of your job search.</h1>
+
+            <p>
+                Organize applications, manage interviews, and stay
+                on top of every opportunity with JobTrackr.
+            </p>
+
+            <div class="brand-features">
+                <div class="brand-feature">
+                    <span>✓</span>
+                    Track all your job applications
+                </div>
+
+                <div class="brand-feature">
+                    <span>✓</span>
+                    Manage interviews and follow-ups
+                </div>
+
+                <div class="brand-feature">
+                    <span>✓</span>
+                    Monitor your job search progress
+                </div>
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            © {% now "Y" %} JobTrackr. All rights reserved.
+        </div>
+
+    </section>
+
+    <section class="auth-form-section">
+
+        <div class="auth-card">
+
+            <a href="{% url 'home' %}" class="mobile-logo">
+                JobTrackr
+            </a>
+
+            <div class="auth-heading">
+                <h2>Create your account</h2>
+                <p>
+                    Get started and organize your job search in one place.
+                </p>
+            </div>
+
+            <form method="POST" class="auth-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="btn-auth">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign in</a>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
 
 </body>
 </html>
